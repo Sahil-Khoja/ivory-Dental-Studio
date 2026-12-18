@@ -12,18 +12,24 @@ DATABASE_URL = os.getenv(
     "sqlite:///./dental_clinic.db"
 )
 
+# SQLite requires a special connection argument.
+# PostgreSQL does not.
+connect_args = (
+    {"check_same_thread": False}
+    if DATABASE_URL.startswith("sqlite")
+    else {}
+)
+
 engine = create_engine(
     DATABASE_URL,
-    connect_args={"check_same_thread": False}
-    if DATABASE_URL.startswith("sqlite")
-    else {},
-    pool_pre_ping=True,
+    connect_args=connect_args,
+    pool_pre_ping=True
 )
 
 SessionLocal = sessionmaker(
     autocommit=False,
     autoflush=False,
-    bind=engine,
+    bind=engine
 )
 
 Base = declarative_base()
