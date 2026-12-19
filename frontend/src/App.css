@@ -1,16 +1,30 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
 
-/* ========================================
-   GLOBAL STYLES
-======================================== */
+/* =========================================
+   GLOBAL
+========================================= */
 
 :root {
   font-family: 'DM Sans', sans-serif;
-  color: #202020;
-  background: #fff;
+  color: #172b3a;
+  background: #ffffff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+
+  --navy: #123047;
+  --navy-dark: #0c2435;
+  --teal: #0d9488;
+  --teal-dark: #0b766e;
+  --sky: #eff8fa;
+  --mint: #eaf7f4;
+  --text: #263746;
+  --muted: #647481;
+  --border: #e3ebef;
+  --white: #ffffff;
+  --heading-font: 'Playfair Display', serif;
+  --body-font: 'DM Sans', sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
@@ -19,12 +33,25 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 100px;
+  scroll-padding-top: 86px;
 }
-
 body {
   margin: 0;
   min-width: 320px;
+  overflow-x: hidden;
+  font-family: var(--body-font);
+  color: var(--text);
+  background: var(--white);
+}
+
+#root,
+.website {
+  width: 100%;
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
 }
 
 a {
@@ -43,15 +70,25 @@ button {
   cursor: pointer;
 }
 
-/* ========================================
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(13, 148, 136, 0.35);
+  outline-offset: 3px;
+}
+
+
+/* =========================================
    TOP INFORMATION BAR
-======================================== */
+========================================= */
 
 .top-strip {
   min-height: 39px;
-  padding: 0 7%;
-  background: #171717;
-  color: #d7d0c4;
+  padding: 0 5%;
+  background: var(--navy-dark);
+  color: #e3edf2;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -60,125 +97,156 @@ button {
   letter-spacing: 0.2px;
 }
 
+.top-message {
+  text-align: center;
+}
+
 .top-phone {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #d2b77e;
+  color: #a9e4dc;
   white-space: nowrap;
 }
 
-/* ========================================
-   HEADER & NAVIGATION
-======================================== */
+/* =========================================
+   HEADER AND NAVIGATION
+========================================= */
 
 .site-header {
-  height: 91px;
-  padding: 0 7%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  min-height: 86px;
+  padding: 0 5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #fff;
-  position: relative;
-  z-index: 10;
-  border-bottom: 1px solid #eeeae3;
+  gap: 28px;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   flex-shrink: 0;
 }
 
 .brand-symbol {
   width: 43px;
   height: 43px;
-  border: 1px solid #b69a61;
-  color: #a58a52;
   display: grid;
   place-items: center;
-  font-family: 'Playfair Display', serif;
-  font-size: 29px;
+  color: var(--teal);
+  border: 1px solid #b9ded9;
+  border-radius: 50%;
+  font-family: var(--heading-font);
+  font-size: 27px;
 }
 
 .brand-name {
   display: flex;
   flex-direction: column;
   gap: 3px;
+  color: var(--navy);
 }
 
 .brand-name span {
-  font-family: 'Playfair Display', serif;
-  font-size: 23px;
-  letter-spacing: 3px;
-  color: #202020;
+  font-family: var(--heading-font);
+  font-size: 22px;
   line-height: 1;
 }
 
 .brand-name small {
+  color: var(--muted);
   font-size: 9px;
-  letter-spacing: 3.2px;
-  color: #a58a52;
+  letter-spacing: 1.8px;
 }
 
 .navigation {
   display: flex;
   align-items: center;
-  gap: 25px;
+  justify-content: flex-end;
+  gap: clamp(15px, 2vw, 30px);
 }
 
 .navigation > a:not(.nav-appointment) {
-  font-size: 12px;
-  color: #484848;
-  transition: color 0.2s;
+  position: relative;
+  padding: 10px 0;
+  color: #344858;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 250ms var(--ease);
+}
+
+.navigation > a:not(.nav-appointment)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 3px;
+  height: 2px;
+  background: var(--teal);
+  transition: right 250ms var(--ease);
 }
 
 .navigation > a:not(.nav-appointment):hover {
-  color: #a58a52;
+  color: var(--teal);
 }
 
-.nav-appointment,
-.primary-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  background: #b49a65;
-  color: #171717;
-  font-size: 12px;
-  font-weight: 600;
-  transition: background 0.2s, transform 0.2s;
+.navigation > a:not(.nav-appointment):hover::after {
+  right: 0;
 }
 
 .nav-appointment {
-  padding: 14px 17px;
+  min-height: 44px;
+  padding: 0 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--teal);
+  color: white;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
   white-space: nowrap;
+  transition: background 250ms var(--ease), transform 250ms var(--ease);
 }
 
-.nav-appointment:hover,
-.primary-button:hover {
-  background: #c9b17d;
+.nav-appointment:hover {
+  background: var(--teal-dark);
   transform: translateY(-2px);
 }
 
 .mobile-menu-button {
   display: none;
-  background: none;
-  border: 0;
-  color: #222;
-  cursor: pointer;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: white;
+  color: var(--navy);
+  align-items: center;
+  justify-content: center;
 }
 
-/* ========================================
-   HERO SECTION
-======================================== */
+/* =========================================
+   HERO
+========================================= */
 
 .hero {
   position: relative;
   min-height: 610px;
   height: min(690px, 75vw);
-  background: #242321;
+  background: var(--navy-dark);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -198,10 +266,10 @@ button {
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(15, 15, 14, 0.94) 0%,
-    rgba(15, 15, 14, 0.84) 34%,
-    rgba(15, 15, 14, 0.46) 61%,
-    rgba(15, 15, 14, 0.10) 100%
+    rgba(10, 32, 47, 0.94) 0%,
+    rgba(10, 32, 47, 0.84) 34%,
+    rgba(10, 32, 47, 0.46) 61%,
+    rgba(10, 32, 47, 0.10) 100%
   );
 }
 
@@ -209,16 +277,16 @@ button {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 750px;
+  max-width: 850px;
   padding: 65px 0 80px 9%;
-  color: #fff;
+  color: white;
 }
 
 .eyebrow {
   display: flex;
   align-items: center;
   gap: 11px;
-  color: #d2b77e;
+  color: #a9e4dc;
   font-size: 10px;
   letter-spacing: 3px;
   font-weight: 600;
@@ -229,11 +297,12 @@ button {
 .section-eyebrow span {
   width: 29px;
   height: 1px;
-  background: #c2a56b;
+  background: var(--teal);
+  flex-shrink: 0;
 }
 
 .hero h1 {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--heading-font);
   font-size: clamp(45px, 5.4vw, 74px);
   font-weight: 500;
   line-height: 1.12;
@@ -242,16 +311,16 @@ button {
 }
 
 .hero h1 em {
-  color: #d2b77e;
+  color: #a9e4dc;
   font-weight: 500;
 }
 
 .hero-description {
   max-width: 490px;
   margin: 25px 0 31px;
-  color: #e0ddd7;
-  font-size: 14px;
-  line-height: 1.9;
+  color: #e0eaf0;
+  font-size: 17px;
+  line-height: 1.75;
 }
 
 .hero-actions {
@@ -264,6 +333,20 @@ button {
 .primary-button {
   min-height: 51px;
   padding: 0 21px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--teal);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 250ms var(--ease), transform 250ms var(--ease);
+}
+
+.primary-button:hover {
+  background: var(--teal-dark);
+  transform: translateY(-2px);
 }
 
 .secondary-button {
@@ -273,17 +356,15 @@ button {
   gap: 10px;
   min-height: 51px;
   padding: 0 21px;
-  color: #fff;
+  color: white;
   border: 1px solid rgba(255, 255, 255, 0.55);
   font-size: 12px;
-  transition: background 0.2s;
+  transition: background 250ms var(--ease);
 }
 
 .secondary-button:hover {
   background: rgba(255, 255, 255, 0.12);
 }
-
-/* Hero trust indicators */
 
 .hero-trust {
   display: flex;
@@ -296,7 +377,7 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #e4dfd5;
+  color: #e4edf1;
   font-size: 11px;
   padding-right: 20px;
   border-right: 1px solid rgba(255, 255, 255, 0.3);
@@ -307,7 +388,7 @@ button {
 }
 
 .trust-item svg {
-  color: #d2b77e;
+  color: #a9e4dc;
   flex-shrink: 0;
   stroke-width: 1.5;
 }
@@ -320,7 +401,7 @@ button {
 }
 
 .trust-item small {
-  color: #c9c5bd;
+  color: #c9d7de;
   font-size: 10px;
   font-weight: 400;
 }
@@ -338,46 +419,18 @@ button {
   letter-spacing: 2px;
 }
 
-/* ========================================
-   ABOUT SECTION
-======================================== */
-
-.about-section {
-  padding: 70px 7%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 65px;
-  align-items: center;
-  background: #faf9f6;
-}
-
-.about-image {
-  width: 100%;
-  height: 390px;
-  overflow: hidden;
-  border-radius: 8px;
-  background: #e8e2d8;
-}
-
-.about-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.about-content {
-  max-width: 570px;
-}
+/* =========================================
+   COMMON SECTION STYLES
+========================================= */
 
 .section-eyebrow {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #a58a52;
+  color: var(--teal-dark);
   font-size: 10px;
   letter-spacing: 2px;
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: 20px;
 }
 
@@ -385,19 +438,64 @@ button {
   order: 2;
 }
 
+.about-content h2,
+.treatments-heading h2,
+.dentist-content h2,
+.gallery-heading h2,
+.contact-heading h2,
+.appointment-heading h2 {
+  font-family: var(--heading-font);
+  color: var(--navy);
+  font-weight: 500;
+}
+
+/* =========================================
+   ABOUT
+========================================= */
+
+.about-section {
+  padding: 112px 7%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+  background: var(--sky);
+}
+
+.about-image {
+  width: 100%;
+  height: 390px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #dce9ed;
+}
+
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 700ms var(--ease);
+}
+
+.about-image:hover img {
+  transform: scale(1.035);
+}
+
+.about-content {
+  max-width: 570px;
+}
+
 .about-content h2 {
-  font-family: 'Playfair Display', serif;
-  color: #25221e;
   font-size: clamp(31px, 3.3vw, 43px);
   line-height: 1.18;
-  font-weight: 500;
   margin: 0 0 18px;
 }
 
 .about-content > p {
-  color: #66615a;
-  font-size: 14px;
-  line-height: 1.9;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.75;
   margin-bottom: 23px;
 }
 
@@ -414,12 +512,12 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #44403a;
-  font-size: 13px;
+  color: var(--text);
+  font-size: 14px;
 }
 
 .about-points svg {
-  color: #a58a52;
+  color: var(--teal);
   flex-shrink: 0;
 }
 
@@ -428,25 +526,25 @@ button {
   align-items: center;
   gap: 12px;
   padding: 13px 19px;
-  border: 1px solid #a58a52;
-  color: #51452f;
+  border: 1px solid var(--teal);
+  color: var(--teal-dark);
   font-size: 12px;
   font-weight: 600;
-  transition: background 0.2s, color 0.2s;
+  transition: background 250ms var(--ease), color 250ms var(--ease);
 }
 
 .about-button:hover {
-  background: #a58a52;
-  color: #fff;
+  background: var(--teal);
+  color: white;
 }
 
-/* ========================================
-   TREATMENTS SECTION
-======================================== */
+/* =========================================
+   TREATMENTS
+========================================= */
 
 .treatments-section {
-  padding: 90px 7%;
-  background: #fff;
+  padding: 112px 7%;
+  background: white;
 }
 
 .treatments-heading {
@@ -465,19 +563,16 @@ button {
 
 .treatments-heading h2 {
   margin: 0 0 16px;
-  color: #25221e;
-  font-family: 'Playfair Display', serif;
   font-size: clamp(32px, 3.8vw, 46px);
-  font-weight: 500;
   line-height: 1.2;
 }
 
 .treatments-heading > p {
   max-width: 550px;
   margin: 0 auto;
-  color: #716c64;
-  font-size: 14px;
-  line-height: 1.8;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.75;
 }
 
 .treatments-grid {
@@ -492,19 +587,16 @@ button {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  background: #faf9f6;
-  border: 1px solid #eee9df;
-  border-radius: 5px;
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
+  background: #f8fbfc;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  transition: transform 300ms var(--ease), box-shadow 300ms var(--ease), border-color 300ms var(--ease);
 }
 
 .treatment-card:hover {
   transform: translateY(-5px);
-  border-color: #c7b58f;
-  box-shadow: 0 12px 30px rgba(47, 39, 25, 0.07);
+  border-color: #a7d8d2;
+  box-shadow: 0 12px 30px rgba(18, 48, 71, 0.08);
 }
 
 .treatment-card-top {
@@ -520,30 +612,30 @@ button {
   height: 48px;
   display: grid;
   place-items: center;
-  color: #a58a52;
-  background: #f0eadc;
+  color: var(--teal);
+  background: var(--mint);
   border-radius: 50%;
 }
 
 .treatment-number {
-  color: #b9ad98;
-  font-family: 'Playfair Display', serif;
+  color: #9aabb5;
+  font-family: var(--heading-font);
   font-size: 18px;
 }
 
 .treatment-card h3 {
   margin: 0 0 11px;
-  color: #292720;
-  font-family: 'Playfair Display', serif;
+  color: var(--navy);
+  font-family: var(--heading-font);
   font-size: 21px;
   font-weight: 500;
 }
 
 .treatment-card > p {
   margin: 0 0 21px;
-  color: #716c64;
-  font-size: 12px;
-  line-height: 1.8;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
 }
 
 .treatment-link {
@@ -551,31 +643,32 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #927743;
+  color: var(--teal-dark);
   font-size: 12px;
   font-weight: 600;
-  transition: gap 0.2s, color 0.2s;
+  transition: gap 250ms var(--ease), color 250ms var(--ease);
 }
 
 .treatment-link:hover {
   gap: 13px;
-  color: #6d552b;
+  color: var(--navy);
 }
 
 .treatments-footer {
   margin-top: 42px;
   padding: 25px 30px;
-  background: #f4f1e9;
+  background: var(--sky);
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 20px;
+  border: 1px solid var(--border);
 }
 
 .treatments-footer p {
   margin: 0;
-  color: #514c43;
-  font-size: 13px;
+  color: var(--text);
+  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -586,36 +679,37 @@ button {
   gap: 10px;
   padding: 14px 19px;
   flex-shrink: 0;
-  background: #b49a65;
-  color: #171717;
+  background: var(--teal);
+  color: white;
   font-size: 12px;
   font-weight: 600;
-  transition: background 0.2s, transform 0.2s;
+  transition: background 250ms var(--ease), transform 250ms var(--ease);
 }
 
 .treatments-button:hover {
-  background: #c9b17d;
+  background: var(--teal-dark);
   transform: translateY(-2px);
 }
 
-/* ========================================
-   DENTIST SECTION
-======================================== */
+/* =========================================
+   DENTIST
+========================================= */
 
 .dentist-section {
-  padding: 90px 9%;
+  padding: 112px 9%;
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
   gap: 75px;
   align-items: center;
-  background: #f5f3ee;
+  background: #f0f7f8;
 }
 
 .dentist-image {
   height: 490px;
   position: relative;
   overflow: hidden;
-  background: #e6e0d5;
+  background: #dce9ed;
+  border-radius: 8px;
 }
 
 .dentist-image img {
@@ -635,15 +729,15 @@ button {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  color: #fff;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  color: white;
+  background: linear-gradient(transparent, rgba(10, 32, 47, 0.8));
   font-size: 10px;
   letter-spacing: 2px;
 }
 
 .dentist-image-label small {
   font-size: 9px;
-  color: #e2d2ad;
+  color: #c4e8e3;
 }
 
 .dentist-content {
@@ -652,38 +746,35 @@ button {
 
 .dentist-content h2 {
   margin: 0 0 25px;
-  color: #25221e;
-  font-family: 'Playfair Display', serif;
   font-size: clamp(34px, 4vw, 48px);
-  font-weight: 500;
   line-height: 1.2;
 }
 
 .dentist-content h2 em {
-  color: #a58a52;
+  color: var(--teal);
   font-weight: 500;
 }
 
 .dentist-content h3 {
   margin: 0 0 7px;
-  color: #292720;
-  font-family: 'Playfair Display', serif;
+  color: var(--navy);
+  font-family: var(--heading-font);
   font-size: 25px;
   font-weight: 500;
 }
 
 .dentist-role {
   margin: 0 0 20px;
-  color: #a58a52;
+  color: var(--teal-dark);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.5px;
 }
 
 .dentist-description {
-  color: #716c64;
-  font-size: 14px;
-  line-height: 1.9;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.75;
 }
 
 .dentist-credentials {
@@ -695,23 +786,23 @@ button {
 
 .dentist-credentials div {
   padding: 18px;
-  background: #fff;
-  border: 1px solid #eee9df;
+  background: white;
+  border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
 .dentist-credentials strong {
-  color: #51452f;
-  font-family: 'Playfair Display', serif;
+  color: var(--navy);
+  font-family: var(--heading-font);
   font-size: 15px;
   font-weight: 600;
 }
 
 .dentist-credentials span {
-  color: #777066;
-  font-size: 10px;
+  color: var(--muted);
+  font-size: 11px;
 }
 
 .dentist-button {
@@ -719,25 +810,25 @@ button {
   align-items: center;
   gap: 12px;
   padding: 14px 20px;
-  background: #b49a65;
-  color: #171717;
+  background: var(--teal);
+  color: white;
   font-size: 12px;
   font-weight: 600;
-  transition: background 0.2s, transform 0.2s;
+  transition: background 250ms var(--ease), transform 250ms var(--ease);
 }
 
 .dentist-button:hover {
-  background: #c9b17d;
+  background: var(--teal-dark);
   transform: translateY(-2px);
 }
 
-/* ========================================
-   GALLERY SECTION
-======================================== */
+/* =========================================
+   GALLERY
+========================================= */
 
 .gallery-section {
-  padding: 90px 7%;
-  background: #fff;
+  padding: 112px 7%;
+  background: white;
 }
 
 .gallery-heading {
@@ -756,18 +847,15 @@ button {
 
 .gallery-heading h2 {
   margin: 0 0 15px;
-  color: #25221e;
-  font-family: 'Playfair Display', serif;
   font-size: clamp(32px, 3.8vw, 46px);
-  font-weight: 500;
 }
 
 .gallery-heading > p {
   margin: 0 auto;
   max-width: 540px;
-  color: #716c64;
-  font-size: 14px;
-  line-height: 1.8;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.75;
 }
 
 .gallery-grid {
@@ -780,8 +868,8 @@ button {
 .gallery-card {
   position: relative;
   overflow: hidden;
-  background: #e9e4da;
-  border-radius: 4px;
+  background: #dce9ed;
+  border-radius: 7px;
 }
 
 .gallery-card img {
@@ -789,7 +877,7 @@ button {
   height: 100%;
   display: block;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  transition: transform 700ms var(--ease);
 }
 
 .gallery-card:hover img {
@@ -804,15 +892,15 @@ button {
   flex-direction: column;
   justify-content: flex-end;
   align-items: flex-start;
-  color: #fff;
+  color: white;
   background: linear-gradient(
     transparent 30%,
-    rgba(0, 0, 0, 0.72)
+    rgba(10, 32, 47, 0.78)
   );
 }
 
 .gallery-card-overlay span {
-  color: #e1c991;
+  color: #b8e7e0;
   font-size: 9px;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -820,7 +908,7 @@ button {
 
 .gallery-card-overlay h3 {
   margin: 7px 0 0;
-  font-family: 'Playfair Display', serif;
+  font-family: var(--heading-font);
   font-size: 22px;
   font-weight: 500;
 }
@@ -829,16 +917,16 @@ button {
   position: absolute;
   right: 20px;
   bottom: 23px;
-  color: #e1c991;
+  color: #b8e7e0;
 }
 
-/* ========================================
-   CONTACT SECTION
-======================================== */
+/* =========================================
+   CONTACT
+========================================= */
 
 .contact-section {
-  padding: 90px 7%;
-  background: #faf9f6;
+  padding: 112px 7%;
+  background: var(--sky);
 }
 
 .contact-heading {
@@ -857,19 +945,14 @@ button {
 
 .contact-heading h2 {
   margin: 0 0 15px;
-  color: #25221e;
-  font-family: 'Playfair Display', serif;
   font-size: clamp(32px, 3.8vw, 46px);
-  font-weight: 500;
 }
 
 .contact-heading > p {
-  color: #716c64;
-  font-size: 14px;
-  line-height: 1.8;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.75;
 }
-
-/* Three contact cards */
 
 .contact-grid {
   display: block;
@@ -887,14 +970,15 @@ button {
   gap: 12px;
   padding: 25px 20px;
   min-height: 120px;
-  background: #fff;
-  border: 1px solid #eee9df;
-  transition: transform 0.25s, box-shadow 0.25s;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: transform 250ms var(--ease), box-shadow 250ms var(--ease);
 }
 
 .contact-item:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(47, 39, 25, 0.06);
+  box-shadow: 0 10px 25px rgba(18, 48, 71, 0.07);
 }
 
 .contact-icon {
@@ -903,8 +987,8 @@ button {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  color: #a58a52;
-  background: #f0eadc;
+  color: var(--teal);
+  background: var(--mint);
   border-radius: 50%;
 }
 
@@ -912,39 +996,42 @@ button {
   display: flex;
   flex-direction: column;
   gap: 7px;
+  min-width: 0;
 }
 
 .contact-item span {
-  color: #a58a52;
+  color: var(--teal-dark);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 1.2px;
 }
 
 .contact-item a {
-  color: #292720;
+  color: var(--navy);
   font-size: 13px;
   font-weight: 600;
-  transition: color 0.2s;
+  overflow-wrap: anywhere;
+  transition: color 200ms ease;
 }
 
 .contact-item a:hover {
-  color: #a58a52;
+  color: var(--teal);
 }
 
 .contact-item p {
   margin: 0;
-  color: #514c43;
-  font-size: 12px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.65;
 }
 
-/* ========================================
-   APPOINTMENT SECTION
-======================================== */
+/* =========================================
+   APPOINTMENT
+========================================= */
 
 .appointment-section {
-  padding: 90px 7%;
-  background: #fff;
+  padding: 112px 7%;
+  background: white;
 }
 
 .appointment-heading {
@@ -963,13 +1050,8 @@ button {
 
 .appointment-heading h2 {
   margin: 0 0 15px;
-  color: #25221e;
-  font-family: 'Playfair Display', serif;
   font-size: clamp(32px, 3.8vw, 46px);
-  font-weight: 500;
 }
-
-/* Appointment form */
 
 .appointment-form {
   max-width: 850px;
@@ -978,15 +1060,16 @@ button {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
-  background: #faf9f6;
-  border: 1px solid #eee9df;
+  background: #f8fbfc;
+  border: 1px solid var(--border);
+  border-radius: 7px;
 }
 
 .appointment-form label {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  color: #514c43;
+  color: var(--text);
   font-size: 12px;
   font-weight: 600;
 }
@@ -995,22 +1078,23 @@ button {
 .appointment-form select,
 .appointment-form textarea {
   width: 100%;
+  min-width: 0;
   padding: 13px 14px;
-  border: 1px solid #ded8cc;
-  border-radius: 2px;
-  background: #fff;
-  color: #292720;
+  border: 1px solid #d7e2e7;
+  border-radius: 4px;
+  background: white;
+  color: var(--navy);
   font: inherit;
-  font-size: 13px;
+  font-size: 15px;
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
 }
 
 .appointment-form input:focus,
 .appointment-form select:focus,
 .appointment-form textarea:focus {
-  border-color: #a58a52;
-  box-shadow: 0 0 0 2px rgba(165, 138, 82, 0.1);
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
 }
 
 .appointment-form textarea {
@@ -1030,112 +1114,98 @@ button {
   justify-content: center;
   gap: 10px;
   border: 0;
-  background: #b49a65;
-  color: #171717;
+  border-radius: 4px;
+  background: var(--teal);
+  color: white;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, transform 0.2s;
+  transition: background 200ms ease, transform 200ms ease;
 }
 
 .appointment-submit:hover {
-  background: #c9b17d;
+  background: var(--teal-dark);
   transform: translateY(-2px);
 }
 
-/* ========================================
-   FLOATING WHATSAPP BUTTON
-======================================== */
+.appointment-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================
+   WHATSAPP BUTTON
+========================================= */
 
 .whatsapp-float {
   position: fixed;
   bottom: 25px;
   right: 25px;
-  z-index: 50;
+  z-index: 1050;
   display: flex;
   align-items: center;
   gap: 9px;
   padding: 13px 17px;
   border-radius: 40px;
-  background: #217c48;
-  color: #fff;
+  background: #16845b;
+  color: white;
   font-size: 12px;
   font-weight: 600;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-  transition: background 0.2s, transform 0.2s;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  transition: background 200ms ease, transform 200ms ease;
 }
 
 .whatsapp-float:hover {
-  background: #17683a;
+  background: #106b49;
   transform: translateY(-3px);
 }
 
-/* ========================================
-   TABLET RESPONSIVENESS
-======================================== */
+/* =========================================
+   TABLET
+========================================= */
 
 @media (max-width: 1050px) {
   .site-header {
     padding: 0 4%;
+    gap: 16px;
   }
 
   .navigation {
-    gap: 15px;
+    gap: 14px;
   }
 
   .navigation > a:not(.nav-appointment) {
-    font-size: 11px;
+    font-size: 12px;
+  }
+
+  .brand-name span {
+    font-size: 20px;
   }
 
   .nav-appointment {
-    padding: 12px;
+    padding: 0 12px;
     font-size: 11px;
   }
 
   .about-section {
-    gap: 35px;
-  }
-
-  .treatments-section {
-    padding: 75px 5%;
-  }
-
-  .treatments-grid {
-    gap: 16px;
-  }
-
-  .treatment-card {
-    padding: 23px 20px;
-  }
-
-  .gallery-section {
-    padding: 75px 5%;
-  }
-
-  .gallery-grid {
-    grid-auto-rows: 210px;
-    gap: 14px;
+    gap: 40px;
   }
 
   .dentist-section {
     gap: 45px;
   }
-
-  .contact-info {
-    gap: 12px;
-  }
-
-  .contact-item {
-    padding: 20px 15px;
-  }
 }
 
-/* ========================================
-   MOBILE RESPONSIVENESS
-======================================== */
+/* =========================================
+   MOBILE
+========================================= */
 
 @media (max-width: 760px) {
-  /* Top bar */
+
+  section[id] {
+    scroll-margin-top: 76px;
+  }
 
   .top-strip {
     padding: 0 5%;
@@ -1147,11 +1217,11 @@ button {
     display: none;
   }
 
-  /* Header */
-
   .site-header {
-    height: 76px;
+    min-height: 76px;
     padding: 0 5%;
+    position: sticky;
+    top: 0;
   }
 
   .brand-symbol {
@@ -1169,21 +1239,22 @@ button {
   }
 
   .mobile-menu-button {
-    display: block;
+    display: flex;
   }
 
   .navigation {
     display: none;
     position: absolute;
-    top: 76px;
+    top: 100%;
     left: 0;
     right: 0;
     padding: 22px 6%;
-    background: #fff;
-    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+    background: white;
+    border-top: 1px solid var(--border);
+    box-shadow: 0 12px 20px rgba(18, 48, 71, 0.1);
     flex-direction: column;
     align-items: stretch;
-    gap: 22px;
+    gap: 12px;
   }
 
   .navigation.open {
@@ -1191,11 +1262,19 @@ button {
   }
 
   .navigation > a:not(.nav-appointment) {
-    font-size: 13px;
+    display: block;
+    padding: 10px 0;
+    font-size: 14px;
+  }
+
+  .navigation > a:not(.nav-appointment)::after {
+    display: none;
   }
 
   .nav-appointment {
+    min-height: 46px;
     justify-content: center;
+    margin-top: 5px;
   }
 
   /* Hero */
@@ -1212,8 +1291,8 @@ button {
   .hero-overlay {
     background: linear-gradient(
       90deg,
-      rgba(15, 15, 14, 0.91),
-      rgba(15, 15, 14, 0.66)
+      rgba(10, 32, 47, 0.92),
+      rgba(10, 32, 47, 0.68)
     );
   }
 
@@ -1226,7 +1305,7 @@ button {
   }
 
   .hero-description {
-    font-size: 13px;
+    font-size: 14px;
     max-width: 420px;
   }
 
@@ -1249,7 +1328,7 @@ button {
   /* About */
 
   .about-section {
-    padding: 50px 6%;
+    padding: 65px 6%;
     grid-template-columns: 1fr;
     gap: 32px;
   }
@@ -1265,7 +1344,7 @@ button {
   /* Treatments */
 
   .treatments-section {
-    padding: 65px 6%;
+    padding: 70px 6%;
   }
 
   .treatments-heading {
@@ -1295,7 +1374,7 @@ button {
   /* Dentist */
 
   .dentist-section {
-    padding: 60px 6%;
+    padding: 70px 6%;
     grid-template-columns: 1fr;
     gap: 35px;
   }
@@ -1311,7 +1390,7 @@ button {
   /* Gallery */
 
   .gallery-section {
-    padding: 65px 6%;
+    padding: 70px 6%;
   }
 
   .gallery-heading {
@@ -1340,7 +1419,7 @@ button {
   /* Contact */
 
   .contact-section {
-    padding: 65px 6%;
+    padding: 70px 6%;
   }
 
   .contact-info {
@@ -1355,7 +1434,7 @@ button {
   /* Appointment */
 
   .appointment-section {
-    padding: 65px 6%;
+    padding: 70px 6%;
   }
 
   .appointment-form {
@@ -1363,11 +1442,19 @@ button {
   }
 }
 
-/* ========================================
-   SMALL MOBILE DEVICES
-======================================== */
+/* =========================================
+   SMALL MOBILE
+========================================= */
 
 @media (max-width: 480px) {
+  .top-strip {
+    font-size: 9px;
+  }
+
+  .brand-name span {
+    font-size: 18px;
+  }
+
   .treatments-grid {
     grid-template-columns: 1fr;
   }
@@ -1377,7 +1464,8 @@ button {
     padding: 23px;
   }
 
-  .treatments-heading h2 {
+  .treatments-heading h2,
+  .gallery-heading h2 {
     font-size: 32px;
   }
 
@@ -1386,12 +1474,9 @@ button {
     grid-auto-rows: 230px;
   }
 
-  .gallery-heading h2 {
-    font-size: 32px;
-  }
-
   .appointment-form {
     grid-template-columns: 1fr;
+    padding: 20px;
   }
 
   .appointment-full {
@@ -1401,13 +1486,11 @@ button {
   .appointment-submit {
     width: 100%;
   }
-}
 
-/* ========================================
-   EXTRA SMALL DEVICES
-======================================== */
+  .dentist-credentials {
+    grid-template-columns: 1fr;
+  }
 
-@media (max-width: 400px) {
   .hero-actions {
     align-items: stretch;
     flex-direction: column;
@@ -1421,8 +1504,132 @@ button {
     right: 15px;
     bottom: 15px;
   }
+}
 
-  .dentist-credentials {
-    grid-template-columns: 1fr;
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+section[id] {
+  scroll-margin-top: 86px;
+}
+
+/* =========================================
+   FINAL POLISH — READABILITY & CONSISTENCY
+========================================= */
+
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header {
+  transition: background 250ms var(--ease), box-shadow 250ms var(--ease),
+    border-color 250ms var(--ease);
+}
+
+.hero-image {
+  animation: hero-image-settle 1200ms var(--ease) both;
+}
+
+@keyframes hero-image-settle {
+  from { opacity: 0.75; transform: scale(1.05); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+.about-content > p,
+.treatments-heading > p,
+.gallery-heading > p,
+.contact-heading > p,
+.dentist-description {
+  max-width: 60ch;
+}
+
+.treatment-card,
+.contact-item,
+.appointment-form,
+.gallery-card,
+.about-image,
+.dentist-image {
+  border-radius: 8px;
+}
+
+.primary-button,
+.secondary-button,
+.about-button,
+.treatments-button,
+.dentist-button,
+.appointment-submit,
+.nav-appointment,
+.whatsapp-float {
+  transition-duration: 250ms;
+  transition-timing-function: var(--ease);
+}
+
+@media (max-width: 760px) {
+  section[id] {
+    scroll-margin-top: 82px;
+  }
+
+  .hero-description,
+  .about-content > p,
+  .treatments-heading > p,
+  .gallery-heading > p,
+  .contact-heading > p,
+  .dentist-description {
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  .about-section,
+  .treatments-section,
+  .dentist-section,
+  .gallery-section,
+  .contact-section,
+  .appointment-section {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  .treatments-grid {
+    gap: 18px;
+  }
+
+  .appointment-form {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-description {
+    font-size: 16px;
+  }
+
+  .contact-item a {
+    font-size: 15px;
+  }
+
+  .appointment-form label {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-image {
+    animation: none !important;
+    transform: none !important;
   }
 }

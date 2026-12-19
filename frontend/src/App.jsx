@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import AdminLogin from "./admin/AdminLogin.jsx";
 import AdminDashboard from "./admin/AdminDashboard.jsx";
@@ -7,6 +7,7 @@ import {
   Menu,
   X,
   ArrowUpRight,
+  ArrowUp,
   Phone,
   CalendarDays,
   ShieldCheck,
@@ -122,8 +123,54 @@ function PublicHome() {
   const [appointmentMessage, setAppointmentMessage] = useState("");
   const [appointmentMessageType, setAppointmentMessageType] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowBackToTop(window.scrollY > 500);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleNavClick = (event) => {
+    const href = event.currentTarget.getAttribute("href");
+
+    if (!href || !href.startsWith("#")) {
+      closeMenu();
+      return;
+    }
+
+    const target = document.querySelector(href);
+
+    if (!target) {
+      closeMenu();
+      return;
+    }
+
+    event.preventDefault();
+    closeMenu();
+
+    const header = document.querySelector(".site-header");
+    const headerHeight = header?.getBoundingClientRect().height ?? 0;
+    const targetPosition =
+      target.getBoundingClientRect().top + window.scrollY - headerHeight - 8;
+
+    window.history.replaceState(null, "", href);
+    window.scrollTo({
+      top: Math.max(0, targetPosition),
+      behavior: "smooth",
+    });
+  };
 
   const whatsappMessage = encodeURIComponent(
     "Hello Ivory Dental Studio, I would like to enquire about an appointment."
@@ -145,6 +192,13 @@ function PublicHome() {
     const form = event.currentTarget;
     const formData = new FormData(form);
     const details = Object.fromEntries(formData.entries());
+
+    const phoneDigits = details.phone.replace(/\D/g, "");
+    if (phoneDigits.length < 10 || phoneDigits.length > 13) {
+      setAppointmentMessage("Please enter a valid phone number, including your area or country code if needed.");
+      setAppointmentMessageType("error");
+      return;
+    }
 
     const appointmentData = {
       full_name: details.full_name.trim(),
@@ -180,8 +234,9 @@ function PublicHome() {
         throw new Error(errorMessage);
       }
 
+      const submittedName = result?.full_name || appointmentData.full_name;
       setAppointmentMessage(
-        `Thank you, ${result.full_name}. Your appointment request has been received. Our team will contact you shortly.`
+        `Thank you, ${submittedName}. Your appointment request has been received. Our team will contact you shortly.`
       );
       setAppointmentMessageType("success");
       form.reset();
@@ -213,7 +268,7 @@ function PublicHome() {
 
       {/* Navigation */}
       <header className="site-header">
-        <a href="#home" className="brand" onClick={closeMenu}>
+        <a href="#home" className="brand" onClick={handleNavClick}>
           <div className="brand-symbol">I</div>
 
           <div className="brand-name">
@@ -225,24 +280,30 @@ function PublicHome() {
         <button
           className="mobile-menu-button"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle navigation"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-controls="primary-navigation"
           aria-expanded={menuOpen}
+          type="button"
         >
           {menuOpen ? <X /> : <Menu />}
         </button>
 
-        <nav className={menuOpen ? "navigation open" : "navigation"}>
-          <a href="#home" onClick={closeMenu}>Home</a>
-          <a href="#about" onClick={closeMenu}>About Us</a>
-          <a href="#treatments" onClick={closeMenu}>Treatments</a>
-          <a href="#dentist" onClick={closeMenu}>Our Dentist</a>
-          <a href="#gallery" onClick={closeMenu}>Gallery</a>
-          <a href="#contact" onClick={closeMenu}>Contact</a>
+        <nav
+          id="primary-navigation"
+          className={menuOpen ? "navigation open" : "navigation"}
+          aria-label="Main navigation"
+        >
+          <a href="#home" onClick={handleNavClick}>Home</a>
+          <a href="#about" onClick={handleNavClick}>About Us</a>
+          <a href="#treatments" onClick={handleNavClick}>Treatments</a>
+          <a href="#dentist" onClick={handleNavClick}>Our Dentist</a>
+          <a href="#gallery" onClick={handleNavClick}>Gallery</a>
+          <a href="#contact" onClick={handleNavClick}>Contact</a>
 
           <a
             href="#appointment"
             className="nav-appointment"
-            onClick={closeMenu}
+            onClick={handleNavClick}
           >
             <CalendarDays size={17} />
             Book Appointment
@@ -619,7 +680,11 @@ function PublicHome() {
               <input
                 name="phone"
                 type="tel"
-                placeholder="Enter your phone number"
+                placeholder="Enter your 10-digit phone number"
+                inputMode="tel"
+                autoComplete="tel"
+                pattern="[0-9+()\s-]{10,16}"
+                title="Enter a valid phone number with at least 10 digits"
                 required
               />
             </label>
@@ -711,6 +776,33 @@ function PublicHome() {
           <Phone size={21} />
           <span>WhatsApp</span>
         </a>
+
+        {showBackToTop && (
+          <button
+            className="back-to-top"
+            style={{
+              position: "fixed",
+              right: "25px",
+              bottom: "88px",
+              zIndex: 1040,
+              width: "46px",
+              height: "46px",
+              display: "grid",
+              placeItems: "center",
+              border: "1px solid #dce7eb",
+              borderRadius: "50%",
+              background: "#123047",
+              color: "#ffffff",
+              boxShadow: "0 4px 16px rgba(0, 0, 0, 0.16)",
+            }}
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Back to top"
+            title="Back to top"
+          >
+            <ArrowUp size={20} />
+          </button>
+        )}
       </main>
     </div>
   );
