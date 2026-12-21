@@ -1,10 +1,10 @@
-# Ivory Dental Studio – Dental Clinic Management Website
+# Shraddha Dental Clinic – Dental Clinic Management Website
 
 A full-stack dental clinic website built to provide patients with an easy way to explore dental treatments, submit appointment inquiries, and allow clinic administrators to manage patient requests through a secure dashboard.
 
 ## Project Overview
 
-**Ivory Dental Studio** is a full-stack web application developed using React and Python FastAPI. It combines a responsive dental clinic website with an administrator dashboard and a database-backed appointment inquiry management system.
+**Shraddha Dental Clinic** is a full-stack web application developed using React and Python FastAPI. It combines a responsive dental clinic website with an administrator dashboard and a database-backed appointment inquiry management system.
 
 The application allows patients to submit appointment requests online, while administrators can securely access, search, filter, update, and manage those inquiries.
 
@@ -256,6 +256,6 @@ This project demonstrates the development of a full-stack web application with f
 
 ---
 
-**Project:** Ivory Dental Studio  
+**Project:** Shraddha Dental Clinic  
 **Category:** Full-Stack Web Application  
 **Status:** Development and testing completed; security review and deployment preparation in progress.

@@ -47,7 +47,7 @@ function AdminLogin() {
       <section className="admin-login-card">
         <div className="admin-brand-mark">I</div>
 
-        <p className="admin-eyebrow">IVORY DENTAL STUDIO</p>
+        <p className="admin-eyebrow">Shraddha Dental Clinic</p>
 
         <h1>Welcome Back</h1>
 

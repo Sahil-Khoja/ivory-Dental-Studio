@@ -18,21 +18,32 @@ import {
   Smile,
   Activity,
   Crown,
+  MapPin,
 } from "lucide-react";
 
 import "./App.css";
 
-const CLINIC_PHONE = "918511835800";
-const CLINIC_PHONE_DISPLAY = "+91 85118 35800";
+const CLINIC_PHONE = "918806675838";
+const CLINIC_PHONE_DISPLAY = "+91 88066 75838";
 
 const dentistProfile = {
-  name: "Dr. Arjun Mehta",
-  qualification: "BDS, MDS – Prosthodontics",
-  experience: "8+ Years of Experience",
-  role: "Dental Surgeon & Prosthodontist",
+  name: "Dr. Girish Bhakta",
+  qualification: "BDS – Nagpur University (1997)",
+  registration: "Maharashtra State Dental Council: A-6952",
+  role: "Dentist",
   description:
-    "Committed to patient-focused dental care, with an emphasis on comfort, communication and healthy smiles.",
+    "Providing dental care with a focus on patient comfort and oral health.",
 };
+
+const CLINIC_ADDRESS =
+  "Sharada Dental Arcade, Shop No. 7/8/9, Janata Apt, near Udan Suzuki Showroom, Navghar Manikpur, Dindayal Nagar, Vasai West, Vasai-Virar, Maharashtra 401202";
+const GOOGLE_MAPS_SEARCH_URL =
+  "https://www.google.com/maps/search/?api=1&query=" +
+  encodeURIComponent(CLINIC_ADDRESS);
+const GOOGLE_MAPS_EMBED_URL =
+  "https://www.google.com/maps?q=" +
+  encodeURIComponent(CLINIC_ADDRESS) +
+  "&output=embed";
 
 const treatments = [
   {
@@ -83,7 +94,7 @@ const galleryImages = [
   {
     image:
       "https://www.cornerstonedentalclinicgh.com/assets/dental_chair_bg-BMYEKopU.png",
-    title: "Modern Dental Studio",
+    title: "Modern DENTAL CLINIC",
     category: "Clinic Interior",
   },
   {
@@ -173,12 +184,12 @@ function PublicHome() {
   };
 
   const whatsappMessage = encodeURIComponent(
-    "Hello Ivory Dental Studio, I would like to enquire about an appointment."
+    "Hello Shraddha Dental Clinic, I would like to enquire about an appointment."
   );
 
   const getTreatmentLink = (treatmentName) => {
     const message = encodeURIComponent(
-      `Hello Ivory Dental Studio, I would like to enquire about ${treatmentName}.`
+      `Hello Shraddha Dental Clinic, I would like to enquire about ${treatmentName}.`
     );
 
     return `https://wa.me/${CLINIC_PHONE}?text=${message}`;
@@ -269,11 +280,11 @@ function PublicHome() {
       {/* Navigation */}
       <header className="site-header">
         <a href="#home" className="brand" onClick={handleNavClick}>
-          <div className="brand-symbol">I</div>
+          <div className="brand-symbol">S</div>
 
           <div className="brand-name">
-            <span>IVORY</span>
-            <small>DENTAL STUDIO</small>
+            <span>SHRADDHA</span>
+            <small>DENTAL CLINIC</small>
           </div>
         </a>
 
@@ -380,7 +391,7 @@ function PublicHome() {
           </div>
 
           <div className="hero-caption">
-            <span>IVORY DENTAL STUDIO</span>
+            <span>Shraddha Dental Clinic</span>
             <span>CARE THAT MAKES YOU SMILE</span>
           </div>
         </section>
@@ -397,7 +408,7 @@ function PublicHome() {
           <div className="about-content">
             <div className="section-eyebrow">
               <span />
-              ABOUT IVORY DENTAL STUDIO
+              ABOUT Shraddha Dental Clinic
             </div>
 
             <h2>
@@ -484,7 +495,7 @@ function PublicHome() {
 
             <a
               href={`https://wa.me/${CLINIC_PHONE}?text=${encodeURIComponent(
-                "Hello Ivory Dental Studio, I would like help choosing the right dental treatment."
+                "Hello Shraddha Dental Clinic, I would like help choosing the right dental treatment."
               )}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -497,15 +508,11 @@ function PublicHome() {
 
         {/* Dentist section */}
         <section className="dentist-section" id="dentist">
-          <div className="dentist-image">
-            <img
-              src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=1000&q=85"
-              alt="Dentist portrait"
-            />
-
+          <div className="dentist-image dentist-profile-placeholder" aria-label="Doctor profile">
+            <div className="dentist-initials" aria-hidden="true">GB</div>
             <div className="dentist-image-label">
-              <span>IVORY DENTAL STUDIO</span>
-              <small>CARING FOR EVERY SMILE</small>
+              <span>Dr. Girish Bhakta</span>
+              <small>DENTAL SURGEON</small>
             </div>
           </div>
 
@@ -538,8 +545,8 @@ function PublicHome() {
               </div>
 
               <div>
-                <strong>{dentistProfile.experience}</strong>
-                <span>Clinical Experience</span>
+                <strong>{dentistProfile.registration}</strong>
+                <span>Registration detail listed publicly. </span>
               </div>
             </div>
 
@@ -557,7 +564,7 @@ function PublicHome() {
               A CLOSER LOOK
             </div>
 
-            <h2>Inside Ivory Dental Studio</h2>
+            <h2>Inside Shraddha Dental Clinic</h2>
 
             <p>
               Take a look at our dental environment and the spaces
@@ -599,7 +606,7 @@ function PublicHome() {
 
             <p>
               Have a question or need help with a dental concern?
-              Get in touch with Ivory Dental Studio.
+              Get in touch with Shraddha Dental Clinic.
             </p>
           </div>
 
@@ -637,6 +644,24 @@ function PublicHome() {
 
               <div className="contact-item">
                 <div className="contact-icon">
+                  <MapPin size={22} />
+                </div>
+
+                <div>
+                  <span>CLINIC ADDRESS</span>
+                  <p>{CLINIC_ADDRESS}</p>
+                  <a
+                    href={GOOGLE_MAPS_SEARCH_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Get Directions
+                  </a>
+                </div>
+              </div>
+
+              <div className="contact-item">
+                <div className="contact-icon">
                   <CalendarDays size={22} />
                 </div>
 
@@ -647,6 +672,28 @@ function PublicHome() {
                 </div>
               </div>
             </div>
+          </div>
+
+          <div
+            className="contact-map"
+            style={{
+              marginTop: "32px",
+              width: "100%",
+              overflow: "hidden",
+              borderRadius: "16px",
+              minHeight: "320px",
+            }}
+          >
+            <iframe
+              title="Shraddha Dental Clinic location on Google Maps"
+              src={GOOGLE_MAPS_EMBED_URL}
+              width="100%"
+              height="320"
+              style={{ border: 0, display: "block" }}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
           </div>
         </section>
 
@@ -771,7 +818,7 @@ function PublicHome() {
           href={`https://wa.me/${CLINIC_PHONE}?text=${whatsappMessage}`}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Chat with Ivory Dental Studio on WhatsApp"
+          aria-label="Chat with Shraddha Dental Clinic on WhatsApp"
         >
           <Phone size={21} />
           <span>WhatsApp</span>

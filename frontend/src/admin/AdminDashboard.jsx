@@ -214,8 +214,8 @@ function AdminDashboard() {
         <div className="admin-dashboard-brand">
           <div className="admin-brand-mark">I</div>
           <div>
-            <strong>IVORY</strong>
-            <span>DENTAL STUDIO</span>
+            <strong>SHRADDHA</strong>
+            <span>DENTAL CLINIC</span>
           </div>
         </div>
 
@@ -381,7 +381,7 @@ function AdminDashboard() {
 
         <p className="admin-dashboard-footer">
           <Clock size={14} />
-          Ivory Dental Studio · Appointment Management
+          Shraddha Dental Clinic · Appointment Management
         </p>
       </main>
 

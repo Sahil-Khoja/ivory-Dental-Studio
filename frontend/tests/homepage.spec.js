@@ -1,12 +1,12 @@
 
 import { test, expect } from '@playwright/test';
 
-test.describe('Ivory Dental Studio - Website Tests', () => {
+test.describe('Shraddha Dental Clinic - Website Tests', () => {
 
   test('1. Homepage loads successfully', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page).toHaveTitle(/Ivory Dental Studio/i);
+    await expect(page).toHaveTitle(/Shraddha Dental Clinic/i);
     await expect(
       page.getByRole('heading', { name: /A healthier smile/i })
     ).toBeVisible();

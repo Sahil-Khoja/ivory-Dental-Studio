@@ -30,7 +30,7 @@ function getFutureDate() {
   return `${year}-${month}-${day}`;
 }
 
-test.describe.serial('Ivory Dental Studio - Integration Tests', () => {
+test.describe.serial('Shraddha Dental Clinic - Integration Tests', () => {
   let api;
   let token = '';
   let inquiryId = null;
